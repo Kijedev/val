@@ -37,7 +37,7 @@ export default function IntroScreen() {
         <Text style={styles.title}>Hello Love 💕</Text>
 
         <Text style={styles.subtitle}>
-          Let me take you on a trip down memory lane, I promise you'll love it
+          Let me take you on a trip down memory lane, I promise you'll love it 😊
         </Text>
 
         <TouchableOpacity
@@ -67,9 +67,8 @@ const styles = StyleSheet.create({
 
   lottie: {
     position: "absolute",
-    width: 500,
-    height: 500,
-    // opacity: 0.85,
+    width: 800,
+    height: 800,
   },
 
   lottie1: {
@@ -78,33 +77,6 @@ const styles = StyleSheet.create({
       { translateY: -180 },
       { scale: 0.8 },
       { rotate: "-18deg" },
-    ],
-  },
-
-  lottie2: {
-    transform: [
-      { translateX: 150 },
-      { translateY: -90 },
-      { scale: 0.9 },
-      { rotate: "-10deg" },
-    ],
-  },
-
-  lottie3: {
-    transform: [
-      { translateX: -150 },
-      { translateY: 90 },
-      { scale: 1 },
-      { rotate: "10deg" },
-    ],
-  },
-
-  lottie4: {
-    transform: [
-      { translateX: 50 },
-      { translateY: 180 },
-      { scale: 1.1 },
-      { rotate: "18deg" },
     ],
   },
 

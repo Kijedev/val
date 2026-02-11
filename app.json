@@ -5,11 +5,11 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "splash": {
-      "image": "./assets/images/heart.png",
+      "image": "./assets/images/heartsplash.png",
       "resizeMode": "contain",
       "backgroundColor": "#000000"
     },
-    "icon": "./assets/images/heart.png",
+    "icon": "./assets/images/heartsplash.png",
     "scheme": "val",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
@@ -19,23 +19,24 @@
     "android": {
       "adaptiveIcon": {
         "backgroundColor": "#000000",
-        "foregroundImage": "./assets/images/heart.png",
-        "backgroundImage": "./assets/images/heart.png",
-        "monochromeImage": "./assets/images/heart.png"
+        "foregroundImage": "./assets/images/heartsplash.png",
+        "backgroundImage": "./assets/images/heartsplash.png",
+        "monochromeImage": "./assets/images/heartsplash.png"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.kijeosowo23.val"
     },
     "web": {
       "output": "static",
-      "favicon": "./assets/images/heart.png"
+      "favicon": "./assets/images/heartsplash.png"
     },
     "plugins": [
       "expo-router",
       [
         "expo-splash-screen",
         {
-          "image": "./assets/images/heart.png",
+          "image": "./assets/images/heartsplash.png",
           "imageWidth": 200,
           "resizeMode": "contain",
           "backgroundColor": "#000000",
@@ -50,9 +51,11 @@
       "typedRoutes": true,
       "reactCompiler": true
     },
-    "fonts": {
-      "Floraison": "@/assets/fonts/Floraison.ttf",
-      "Roboto": "@/assets/fonts/Roboto.ttf"
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "88097e43-73d8-431a-a4a8-9339008cb1ed"
+      }
     }
   }
 }
