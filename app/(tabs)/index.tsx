@@ -1,7 +1,7 @@
 import { useFonts } from "expo-font";
 import { useRouter } from "expo-router";
 import LottieView from "lottie-react-native";
-import { Platform, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { Platform, StatusBar, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
 export default function IntroScreen() {
   const router = useRouter();
@@ -11,15 +11,17 @@ export default function IntroScreen() {
     "Roboto": require("@/assets/fonts/Roboto.ttf"),
   });
 
-  if (!loaded) return null;
+  if (!loaded) {
+    return <View style={{ flex: 1, backgroundColor: "#000" }} />;
+  }
 
   return (
     <View style={styles.container}>
-      {/* <StatusBar
+      <StatusBar
         translucent
         backgroundColor="transparent"
         barStyle="light-content"
-      /> */}
+      />
 
       <View style={styles.lottieWrapper} pointerEvents="none">
         <LottieView
@@ -29,35 +31,8 @@ export default function IntroScreen() {
           resizeMode="contain"
           style={[styles.lottie, styles.lottie1]}
         />
-
-        {/* <LottieView
-          source={require("@/assets/images/Like.json")}
-          autoPlay
-          loop
-          resizeMode="contain"
-          style={[styles.lottie, styles.lottie2]}
-        />
-
-        <LottieView
-          source={require("@/assets/images/Like.json")}
-          autoPlay
-          loop
-          resizeMode="contain"
-          style={[styles.lottie, styles.lottie3]}
-        /> */}
-
-        {/* <LottieView
-          source={require("@/assets/images/Like.json")}
-          autoPlay
-          loop
-          resizeMode="contain"
-          style={[styles.lottie, styles.lottie4]}
-        /> */}
       </View>
 
-
-
-      {/* 🌸 CONTENT */}
       <View style={styles.content}>
         <Text style={styles.title}>Hello Love 💕</Text>
 
@@ -94,10 +69,9 @@ const styles = StyleSheet.create({
     position: "absolute",
     width: 500,
     height: 500,
-    opacity: 0.85,
+    // opacity: 0.85,
   },
 
-  // ↖ far top-left
   lottie1: {
     transform: [
       { translateX: 0 },
@@ -107,7 +81,6 @@ const styles = StyleSheet.create({
     ],
   },
 
-  // ↖ near top-left (closer to center)
   lottie2: {
     transform: [
       { translateX: 150 },
@@ -117,7 +90,6 @@ const styles = StyleSheet.create({
     ],
   },
 
-  // ↘ near bottom-right
   lottie3: {
     transform: [
       { translateX: -150 },
@@ -127,7 +99,6 @@ const styles = StyleSheet.create({
     ],
   },
 
-  // ↘ far bottom-right
   lottie4: {
     transform: [
       { translateX: 50 },
@@ -137,7 +108,6 @@ const styles = StyleSheet.create({
     ],
   },
 
-  /* 🌸 FOREGROUND */
   content: {
     flex: 1,
     alignItems: "center",

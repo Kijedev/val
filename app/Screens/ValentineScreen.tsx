@@ -1,3 +1,4 @@
+import { useFonts } from "expo-font";
 import React, { useRef, useState } from "react";
 import {
   Animated,
@@ -17,10 +18,19 @@ export default function App() {
   const [clickedYes, setClickedYes] = useState(false);
   const [confettiVisible, setConfettiVisible] = useState(false);
   const [hint, setHint] = useState("Drag YES into my heart 💘");
+  const [noClicks, setNoClicks] = useState(0);
+
+  const [loaded] = useFonts({
+    Floraison: require("@/assets/fonts/Floraison.ttf"),
+    Roboto: require("@/assets/fonts/Roboto.ttf"),
+  });
+
+  if (!loaded) return null;
 
   const pan = useRef(new Animated.ValueXY()).current;
+  const yesScale = useRef(new Animated.Value(1)).current;
 
-  // 🎯 DROP ZONE (center-bottom)
+  // 🎯 DROP ZONE
   const dropZone = {
     x: width / 2 - 80,
     y: height - 220,
@@ -49,7 +59,7 @@ export default function App() {
           setClickedYes(true);
           setConfettiVisible(true);
         } else {
-          setHint("Oops 😭 drag it into my heart 💖");
+          setHint("Drag it into my heart baby 💖");
           Animated.spring(pan, {
             toValue: { x: 0, y: 0 },
             friction: 5,
@@ -60,14 +70,26 @@ export default function App() {
     })
   ).current;
 
+  // 💔 When NO is clicked
+  const handleNoPress = () => {
+    const newCount = noClicks + 1;
+    setNoClicks(newCount);
+
+    Animated.spring(yesScale, {
+      toValue: 1 + newCount * 0.2,
+      useNativeDriver: true,
+    }).start();
+
+    setHint("Why are you pressing NO? 🥹");
+  };
+
   return (
     <View style={styles.container}>
       {!clickedYes && (
         <>
           <Text style={styles.title}>Will you be my Valentine? 💘</Text>
-          <Text style={styles.hint}>{hint}</Text>
 
-          {/* ❤️ DROP ZONE */}
+          {/* 💖 DROP ZONE */}
           <View
             style={[
               styles.dropZone,
@@ -83,23 +105,35 @@ export default function App() {
             />
           </View>
 
-          {/* 💖 DRAGGABLE YES */}
-          <Animated.View
-            {...panResponder.panHandlers}
-            style={[
-              styles.yesButton,
-              {
-                transform: pan.getTranslateTransform(),
-              },
-            ]}
-          >
-            <Text style={styles.buttonText}>YES 💖</Text>
-          </Animated.View>
+          {/* 💘 BUTTON ROW */}
+          <View style={styles.buttonRow}>
+            {/* YES BUTTON */}
+            <Animated.View
+              {...panResponder.panHandlers}
+              style={[
+                styles.yesButton,
+                {
+                  transform: [
+                    ...pan.getTranslateTransform(),
+                    { scale: yesScale },
+                  ],
+                },
+              ]}
+            >
+              <Text style={styles.buttonText}>YES 😁</Text>
+            </Animated.View>
 
-          {/* 💔 NO (USELESS 😈) */}
-          <TouchableOpacity style={styles.noButton} activeOpacity={0.8}>
-            <Text style={styles.buttonText}>No 💔</Text>
-          </TouchableOpacity>
+            {/* NO BUTTON */}
+            <TouchableOpacity
+              style={styles.noButton}
+              activeOpacity={0.8}
+              onPress={handleNoPress}
+            >
+              <Text style={styles.buttonText}>NO 🔪</Text>
+            </TouchableOpacity>
+          </View>
+
+          <Text style={styles.hint}>Hint: {hint}</Text>
         </>
       )}
 
@@ -111,7 +145,7 @@ export default function App() {
             style={{ width: 260, height: 260 }}
           />
           <Text style={styles.successText}>
-            You’re officially my Valentine 💖🥹
+            I love you so much baby 💖🥹
           </Text>
         </>
       )}
@@ -130,22 +164,25 @@ export default function App() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#fff0f3",
+    backgroundColor: "#000",
     alignItems: "center",
     justifyContent: "center",
   },
 
   title: {
-    fontSize: 28,
-    fontWeight: "bold",
-    color: "#ff4d6d",
-    marginBottom: 8,
+    fontSize: 32,
+    fontFamily: "Floraison",
+    color: "red",
+    marginBottom: 40,
+    textAlign: "center",
   },
 
-  hint: {
-    fontSize: 16,
-    color: "#555",
-    marginBottom: 30,
+  buttonRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 20,
+    marginTop: 20,
   },
 
   yesButton: {
@@ -157,10 +194,9 @@ const styles = StyleSheet.create({
   },
 
   noButton: {
-    marginTop: 30,
-    backgroundColor: "#f4a261",
-    paddingVertical: 14,
-    paddingHorizontal: 36,
+    backgroundColor: "red",
+    paddingVertical: 16,
+    paddingHorizontal: 40,
     borderRadius: 50,
   },
 
@@ -176,11 +212,19 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
 
+  hint: {
+    marginTop: 30,
+    fontSize: 14,
+    color: "#777",
+    textAlign: "center",
+  },
+
   successText: {
+    fontFamily: "Roboto",
     marginTop: 24,
     fontSize: 22,
-    fontWeight: "bold",
-    color: "#ff2e63",
+    // fontWeight: "bold",
+    color: "#fff",
     textAlign: "center",
   },
 });

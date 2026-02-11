@@ -15,8 +15,11 @@ export default function FutureScreen() {
 
     return (
         <View style={styles.container}>
-            <StatusBar barStyle="dark-content" />
-            {/* 💖 LOTTIE BACKGROUND */}
+            <StatusBar
+                translucent
+                backgroundColor="transparent"
+                barStyle="light-content"
+            />
             <View style={styles.lottieWrapper} pointerEvents="none">
                 <LottieView
                     source={require("@/assets/images/plant.json")}
@@ -25,33 +28,8 @@ export default function FutureScreen() {
                     resizeMode="contain"
                     style={[styles.lottie, styles.lottie1]}
                 />
-
-                <LottieView
-                    source={require("@/assets/images/plant.json")}
-                    autoPlay
-                    loop
-                    resizeMode="contain"
-                    style={[styles.lottie, styles.lottie2]}
-                />
-
-                <LottieView
-                    source={require("@/assets/images/plant.json")}
-                    autoPlay
-                    loop
-                    resizeMode="contain"
-                    style={[styles.lottie, styles.lottie3]}
-                />
-
-                {/* <LottieView
-                    source={require("@/assets/images/plant.json")}
-                    autoPlay
-                    loop
-                    resizeMode="contain"
-                    style={[styles.lottie, styles.lottie4]}
-                /> */}
             </View>
 
-            {/* 🌸 CONTENT */}
             <View style={styles.content}>
                 <Text style={styles.title}>Our future 🌱</Text>
 
@@ -83,7 +61,7 @@ export default function FutureScreen() {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: "#ffffff",
+        backgroundColor: "#000",
     },
 
     lottieWrapper: {
@@ -100,17 +78,15 @@ const styles = StyleSheet.create({
         opacity: 0.85,
     },
 
-    // ↖ far top-left
     lottie1: {
         transform: [
-            { translateX: -80 },
-            { translateY: -180 },
+            { translateX: 0 },
+            { translateY: 0 },
             { scale: 0.8 },
             { rotate: "-18deg" },
         ],
     },
 
-    // ↖ near top-left (closer to center)
     lottie2: {
         transform: [
             { translateX: 150 },
@@ -120,7 +96,6 @@ const styles = StyleSheet.create({
         ],
     },
 
-    // ↘ near bottom-right
     lottie3: {
         transform: [
             { translateX: -110 },
@@ -130,17 +105,6 @@ const styles = StyleSheet.create({
         ],
     },
 
-    // ↘ far bottom-right
-    // lottie4: {
-    //     transform: [
-    //         { translateX: 50 },
-    //         { translateY: 180 },
-    //         { scale: 1.1 },
-    //         { rotate: "18deg" },
-    //     ],
-    // },
-
-    /* 🌸 FOREGROUND */
     content: {
         flex: 1,
         alignItems: "center",
@@ -161,8 +125,8 @@ const styles = StyleSheet.create({
 
     subtitle: {
         fontFamily: "Roboto",
-        fontSize: 18,
-        color: "#777",
+        fontSize: 16,
+        color: "#fff",
         textAlign: "center",
         lineHeight: 26,
     },
