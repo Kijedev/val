@@ -1,7 +1,7 @@
 import { useFonts } from "expo-font";
 import { useRouter } from "expo-router";
 import LottieView from "lottie-react-native";
-import { StatusBar, StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { Platform, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
 export default function IntroScreen() {
   const router = useRouter();
@@ -15,8 +15,12 @@ export default function IntroScreen() {
 
   return (
     <View style={styles.container}>
-      <StatusBar barStyle="dark-content" />
-      {/* 💖 LOTTIE BACKGROUND */}
+      {/* <StatusBar
+        translucent
+        backgroundColor="transparent"
+        barStyle="light-content"
+      /> */}
+
       <View style={styles.lottieWrapper} pointerEvents="none">
         <LottieView
           source={require("@/assets/images/HeartFly.json")}
@@ -76,7 +80,7 @@ export default function IntroScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#ffffff",
+    backgroundColor: Platform.OS === "ios" ? "#000" : "#000",
   },
 
   lottieWrapper: {
@@ -154,8 +158,8 @@ const styles = StyleSheet.create({
 
   subtitle: {
     fontFamily: "Roboto",
-    fontSize: 18,
-    color: "#777",
+    fontSize: 16,
+    color: "#fff",
     textAlign: "center",
     lineHeight: 26,
   },

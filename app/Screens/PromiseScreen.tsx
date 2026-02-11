@@ -16,7 +16,6 @@ export default function PromiseScreen() {
     return (
         <View style={styles.container}>
             <StatusBar barStyle="dark-content" />
-            {/* 💖 LOTTIE BACKGROUND */}
             <View style={styles.lottieWrapper} pointerEvents="none">
                 <LottieView
                     source={require("@/assets/images/Rings.json")}
@@ -35,7 +34,7 @@ export default function PromiseScreen() {
                 />
 
                 <LottieView
-                    source={require("@/assets/images/HeartFly.json")}
+                    source={require("@/assets/images/Rings.json")}
                     autoPlay
                     loop
                     resizeMode="contain"
