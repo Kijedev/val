@@ -27,6 +27,7 @@
       "predictiveBackGestureEnabled": false,
       "package": "com.kijeosowo23.val"
     },
+    "assetBundlePatterns": ["**/*"],
     "web": {
       "output": "static",
       "favicon": "./assets/images/heartsplash.png"

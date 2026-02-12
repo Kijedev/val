@@ -4,11 +4,6 @@ import { Image, Text, TouchableOpacity, View, StyleSheet } from "react-native";
 export default function IntroScreen({ navigation }: { navigation: any }) {
     return (
         <View>
-            {/* <Image
-                source={require("@/assets/images/love1.png")}
-
-            /> */}
-
             <Text>Hey my love 💕</Text>
             <Text>
                 From the moment we met, my world changed forever.
@@ -55,6 +50,7 @@ const styles = StyleSheet.create({
   },
 
   subtitle: {
+    fontFamily: "Roboto",
     fontSize: 18,
     color: "#444",
     textAlign: "center",

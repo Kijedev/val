@@ -46,12 +46,11 @@ export default function PromiseScreen() {
                 />
             </View>
 
-            {/* 🌸 CONTENT */}
             <View style={styles.content}>
                 <Text style={styles.title}>My Promise</Text>
 
                 <Text style={styles.subtitle}>
-                    I promise to love you on the easy days and the hard ones. Even on the days you expect me to read your mind even when clearly you know i cannot 🌚. But I Promise to support you, respect you, and always choose you.
+                    I promise to love you on the easy days and the hard ones. Even on the days you expect me to read your mind even when clearly you know i can't 🌚. But I Promise to support you, respect you, and always choose you.
                 </Text>
 
                 <View style={styles.buttonRow}>

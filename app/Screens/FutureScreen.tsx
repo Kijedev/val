@@ -73,8 +73,8 @@ const styles = StyleSheet.create({
 
     lottie: {
         position: "absolute",
-        width: 200,
-        height: 200,
+        width: 300,
+        height: 300,
         opacity: 0.85,
     },
 
@@ -83,7 +83,7 @@ const styles = StyleSheet.create({
             { translateX: 0 },
             { translateY: 0 },
             { scale: 0.8 },
-            { rotate: "-18deg" },
+            // { rotate: "-18deg" },
         ],
     },
 

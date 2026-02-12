@@ -1,4 +1,5 @@
 import { useFonts } from "expo-font";
+import LottieView from "lottie-react-native";
 import React, { useRef, useState } from "react";
 import {
   Animated,
@@ -30,7 +31,6 @@ export default function App() {
   const pan = useRef(new Animated.ValueXY()).current;
   const yesScale = useRef(new Animated.Value(1)).current;
 
-  // 🎯 DROP ZONE
   const dropZone = {
     x: width / 2 - 80,
     y: height - 220,
@@ -70,7 +70,6 @@ export default function App() {
     })
   ).current;
 
-  // 💔 When NO is clicked
   const handleNoPress = () => {
     const newCount = noClicks + 1;
     setNoClicks(newCount);
@@ -88,8 +87,6 @@ export default function App() {
       {!clickedYes && (
         <>
           <Text style={styles.title}>Will you be my Valentine? 💘</Text>
-
-          {/* 💖 DROP ZONE */}
           <View
             style={[
               styles.dropZone,
@@ -101,13 +98,11 @@ export default function App() {
           >
             <Image
               source={require("@/assets/images/heart.png")}
-              style={{ width: 120, height: 120, opacity: 0.3 }}
+              style={{ width: 180, height: 180, opacity: 0.4 }}
             />
           </View>
 
-          {/* 💘 BUTTON ROW */}
           <View style={styles.buttonRow}>
-            {/* YES BUTTON */}
             <Animated.View
               {...panResponder.panHandlers}
               style={[
@@ -140,19 +135,24 @@ export default function App() {
       {/* 🎉 SUCCESS */}
       {clickedYes && (
         <>
-          <Image
-            source={require("@/assets/images/heart.png")}
-            style={{ width: 260, height: 260 }}
+          <LottieView
+            source={require("@/assets/images/LoveVal.json")}
+            autoPlay
+            loop
+            resizeMode="contain"
+            style={[styles.lottie, styles.lottie1]}
           />
-          <Text style={styles.successText}>
-            I love you so much baby 💖🥹
-          </Text>
+          <View style={{ marginTop: 500 }}>
+            <Text style={styles.successText}>
+              I love you so much baby 💖🥹
+            </Text>
+          </View>
         </>
       )}
 
       {confettiVisible && (
         <ConfettiCannon
-          count={200}
+          count={500}
           origin={{ x: width / 2, y: 0 }}
           fadeOut
         />
@@ -167,6 +167,28 @@ const styles = StyleSheet.create({
     backgroundColor: "#000",
     alignItems: "center",
     justifyContent: "center",
+  },
+
+  lottieWrapper: {
+    ...StyleSheet.absoluteFillObject,
+    justifyContent: "center",
+    alignItems: "center",
+    marginTop: 200,
+  },
+
+  lottie: {
+    position: "absolute",
+    width: 800,
+    height: 800,
+  },
+
+  lottie1: {
+    transform: [
+      { translateX: 0 },
+      { translateY: 0 },
+      { scale: 0.8 },
+      // { rotate: "-18deg" },
+    ],
   },
 
   title: {
@@ -188,15 +210,15 @@ const styles = StyleSheet.create({
   yesButton: {
     backgroundColor: "red",
     paddingVertical: 18,
-    paddingHorizontal: 50,
+    paddingHorizontal: 30,
     borderRadius: 60,
     elevation: 6,
   },
 
   noButton: {
     backgroundColor: "red",
-    paddingVertical: 16,
-    paddingHorizontal: 40,
+    paddingVertical: 18,
+    paddingHorizontal: 30,
     borderRadius: 50,
   },
 
@@ -220,10 +242,10 @@ const styles = StyleSheet.create({
   },
 
   successText: {
+    marginVertical: 70,
     fontFamily: "Roboto",
     marginTop: 24,
     fontSize: 22,
-    // fontWeight: "bold",
     color: "#fff",
     textAlign: "center",
   },
