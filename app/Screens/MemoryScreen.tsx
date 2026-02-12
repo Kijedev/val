@@ -39,7 +39,7 @@ export default function MemoryScreen() {
 
                 <Text style={styles.subtitle}>
                     From late night talks to endless laughter, every moment with you
-                    has been my favourite memory.
+                    has been my favorite memory.
                 </Text>
 
                 <View style={styles.buttonRow}>

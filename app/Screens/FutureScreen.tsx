@@ -34,7 +34,7 @@ export default function FutureScreen() {
                 <Text style={styles.title}>Our future</Text>
 
                 <Text style={styles.subtitle}>
-                    I see a future filled with growth, happiness, laughter, and endless love, all with you by my side.
+                    I see a future filled with growth, happiness, plenty money 🤑, and endless love 💖, all with you by my side.
                 </Text>
 
                 <View style={styles.buttonRow}>
