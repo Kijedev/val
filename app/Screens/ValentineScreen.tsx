@@ -152,7 +152,7 @@ export default function App() {
 
       {confettiVisible && (
         <ConfettiCannon
-          count={500}
+          count={300}
           origin={{ x: width / 2, y: 0 }}
           fadeOut
         />
@@ -213,6 +213,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 30,
     borderRadius: 60,
     elevation: 6,
+    position: "relative",
+    zIndex: 10,
+    fontFamily: "Roboto",
   },
 
   noButton: {
@@ -220,6 +223,7 @@ const styles = StyleSheet.create({
     paddingVertical: 18,
     paddingHorizontal: 30,
     borderRadius: 50,
+    fontFamily: "Roboto",
   },
 
   buttonText: {
@@ -237,7 +241,7 @@ const styles = StyleSheet.create({
   hint: {
     marginTop: 30,
     fontSize: 14,
-    color: "#777",
+    color: "#fff",
     textAlign: "center",
   },
 
